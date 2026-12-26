@@ -9,6 +9,11 @@ def generate_logs(num_users=50, days=14):
 
     countries = ["Jordan", "USA", "UK", "Germany", "UAE"]
 
+    user_countries = {
+        user: random.choice(countries)
+        for user in users
+    }
+
     results = []
 
     start_date = datetime.now() - timedelta(days=days)
@@ -23,7 +28,7 @@ def generate_logs(num_users=50, days=14):
 
         ip = f"192.0.2.{random.randint(1, 254)}"
 
-        country = random.choice(countries)
+        country = user_countries[user]
 
         outcome = random.choice(["success", "failure"])
 

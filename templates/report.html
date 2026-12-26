@@ -2,74 +2,144 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>SecureLog AI Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureLogAI | Security Dashboard</title>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 30px;
+        * {
+            box-sizing: border-box;
         }
 
-        h1 {
-            color: #1e293b;
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        header {
             text-align: center;
+            padding: 25px;
+            background: #1e293b;
+            border-radius: 15px;
+            border: 1px solid #334155;
+        }
+
+        header h1 {
+            color: #38bdf8;
+            font-size: 32px;
+        }
+
+        header p {
+            color: #94a3b8;
+        }
+
+        h2 {
+            color: #38bdf8;
+            margin-top: 40px;
         }
 
         .dashboard {
             display: flex;
             justify-content: center;
+            flex-wrap: wrap;
             gap: 20px;
-            margin: 30px 0;
+            margin: 25px 0;
         }
 
         .card {
-            background: white;
+            background: #1e293b;
             padding: 25px;
-            border-radius: 10px;
-            width: 200px;
+            border-radius: 12px;
+            width: 210px;
             text-align: center;
-            box-shadow: 0 2px 8px #ccc;
+            border: 1px solid #334155;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 15px;
         }
 
         .card h2 {
-            font-size: 30px;
-            margin: 10px;
+            font-size: 32px;
+            margin: 10px 0;
+            color: #38bdf8;
+        }
+
+        .alerts-section {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            overflow-x: auto;
         }
 
         table {
             width: 100%;
-            background: white;
             border-collapse: collapse;
+            background: #1e293b;
         }
 
         th, td {
-            padding: 12px;
-            border: 1px solid #ddd;
+            padding: 15px;
             text-align: left;
+            border-bottom: 1px solid #334155;
         }
 
         th {
-            background: #1e293b;
-            color: white;
+            background: #334155;
+            color: #38bdf8;
+        }
+
+        tr:hover {
+            background: #293548;
         }
 
         .High {
-            color: red;
+            color: #f87171;
             font-weight: bold;
         }
 
         .Medium {
-            color: orange;
+            color: #fbbf24;
             font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 12px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 12px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>SecureLog AI Dashboard</h1>
+    <header>
+        <h1>SecureLogAI</h1>
+        <p>Intelligent Security Monitoring Dashboard</p>
+        <p>Cybersecurity Threat Detection System</p>
+    </header>
+
+    <h2>Security Overview</h2>
 
     <div class="dashboard">
 
@@ -90,24 +160,89 @@
 
     </div>
 
-    <h2>Security Alerts</h2>
+    <h2>Machine Learning Evaluation</h2>
 
-    <table>
-        <tr>
-            <th>Account</th>
-            <th>Reason</th>
-            <th>Risk</th>
-        </tr>
+    <div class="dashboard">
 
-        {% for alert in alerts %}
-        <tr>
-            <td>{{ alert.account }}</td>
-            <td>{{ alert.reason }}</td>
-            <td class="{{ alert.risk }}">{{ alert.risk }}</td>
-        </tr>
-        {% endfor %}
+        <div class="card">
+            <h3>Accuracy</h3>
+            <h2>{{ accuracy }}%</h2>
+        </div>
 
-    </table>
+        <div class="card">
+            <h3>Precision</h3>
+            <h2>{{ precision }}%</h2>
+        </div>
+
+        <div class="card">
+            <h3>Recall</h3>
+            <h2>{{ recall }}%</h2>
+        </div>
+
+        <div class="card">
+            <h3>F1 Score</h3>
+            <h2>{{ f1_score }}%</h2>
+        </div>
+
+        </div>
+             <h2>Attack Distribution</h2>
+
+     <div class="alerts-section">
+
+    {% for attack in attack_distribution %}
+
+    <div style="margin-bottom: 20px;">
+
+        <div style="display: flex; justify-content: space-between;">
+            <strong>{{ attack.name }}</strong>
+            <span>{{ attack.count }}</span>
+        </div>
+
+        <div style="background: #334155; height: 14px; border-radius: 10px; margin-top: 8px;">
+
+            <div style="
+                background: #38bdf8;
+                width: {{ attack.percentage }}%;
+                height: 14px;
+                border-radius: 10px;
+            "></div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+    <h2>Detected Security Threats</h2>
+
+    <div class="alerts-section">
+
+        <table>
+            <tr>
+                <th>Account</th>
+                <th>Source IP</th>
+                <th>Attack Type</th>
+                <th>Risk Level</th>
+            </tr>
+
+            {% for alert in alerts %}
+            <tr>
+                <td>{{ alert.get("account", "—") or "—" }}</td>
+                <td>{{ alert.get("source_ip", "—") or "—" }}</td>
+                <td>{{ alert.reason }}</td>
+                <td class="{{ alert.risk }}">{{ alert.risk }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <footer>
+        SecureLogAI | Intelligent Cybersecurity Monitoring
+    </footer>
 
 </body>
 </html>
+      

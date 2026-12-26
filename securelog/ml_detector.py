@@ -1,30 +1,37 @@
-import pandas as pd
 from sklearn.ensemble import IsolationForest
 
 
+FEATURE_COLUMNS = [
+    "failed_attempts",
+    "successful_attempts",
+    "unique_ips",
+    "unique_countries",
+    "accounts_per_ip",
+    "off_hours"
+]
+
+
 def train_model(features):
+
     model = IsolationForest(
-        contamination=0.1,
+        contamination=0.05,
         random_state=42
     )
 
-    model.fit(features)
+    model.fit(features[FEATURE_COLUMNS])
 
     return model
 
 
 def detect_anomalies(model, features):
-    predictions = model.predict(features)
 
-    alerts = []
+    predictions = model.predict(features[FEATURE_COLUMNS])
 
-    for account, prediction in zip(features.index, predictions):
+    results = features[["account", "timestamp_utc"]].copy()
 
-        if prediction == -1:
-            alerts.append({
-                "account": account,
-                "reason": "Unusual account activity detected by AI",
-                "risk": "High"
-            })
+    results["prediction"] = [
+        1 if prediction == -1 else 0
+        for prediction in predictions
+    ]
 
-    return alerts
+    return results

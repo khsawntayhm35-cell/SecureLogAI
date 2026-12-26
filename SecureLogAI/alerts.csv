@@ -1,0 +1,26 @@
+account,reason,risk
+user1,High number of failed login attempts,High
+user10,High number of different IP addresses,Medium
+user12,High number of different IP addresses,Medium
+user17,High number of different IP addresses,Medium
+user18,High number of different IP addresses,Medium
+user19,High number of different IP addresses,Medium
+user2,High number of different IP addresses,Medium
+user20,High number of different IP addresses,Medium
+user21,High number of different IP addresses,Medium
+user29,High number of different IP addresses,Medium
+user31,High number of different IP addresses,Medium
+user33,High number of different IP addresses,Medium
+user36,High number of different IP addresses,Medium
+user39,High number of different IP addresses,Medium
+user42,High number of different IP addresses,Medium
+user48,High number of different IP addresses,Medium
+user49,High number of different IP addresses,Medium
+user5,High number of different IP addresses,Medium
+user6,High number of different IP addresses,Medium
+user7,High number of different IP addresses,Medium
+user1,Unusual account activity detected by AI,High
+user12,Unusual account activity detected by AI,High
+user27,Unusual account activity detected by AI,High
+user39,Unusual account activity detected by AI,High
+user6,Unusual account activity detected by AI,High
